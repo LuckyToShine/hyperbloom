@@ -1,0 +1,170 @@
+<!--
+  HyperBloom — reusable organic-ink block for HyperFrames (port of the Inku look).
+
+  Mount:
+    <div id="ink-1" data-composition-id="ink-1"
+         data-composition-src="compositions/hyperbloom.html"
+         data-start="0" data-duration="3.5" data-width="1920" data-height="1080"
+         data-mode="bloom" data-output="simulation"></div>
+
+  Configuration is read from the host's data-* attributes, then from the mount's
+  variables (data-variable-values), then, when the file is opened on its own,
+  from URL query parameters. See HYPERBLOOM.md for every parameter.
+
+  Video sources (matte / transition): the <video> clips live in the parent
+  composition so HyperFrames can time and frame-extract them; this block finds
+  them by data-video-src / data-video-next (a path such as assets/1.mp4, or
+  "#element-id"). Without a matching element the engine creates its own hidden
+  video and seeks it deterministically (standalone use).
+-->
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    #root .hb-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+  </style>
+  <div id="root" data-composition-id="hyperbloom" data-width="1920" data-height="1080">
+    <canvas class="hb-canvas" width="1920" height="1080"></canvas>
+  </div>
+  <script src="../scripts/vendor/gsap.min.js"></script>
+  <script src="../scripts/vendor/CustomEase.min.js"></script>
+  <script src="../scripts/hyperbloom-engine.js"></script>
+  <script>
+    (function () {
+      var root = document.getElementById("root");
+      // The runtime renames the host's data-composition-src to data-composition-file.
+      var host = (root.parentElement && root.parentElement.closest("[data-composition-src],[data-composition-file]")) || root;
+      var canvas = root.querySelector(".hb-canvas");
+
+      var width = parseInt(host.getAttribute("data-width") || root.getAttribute("data-width"), 10) || 1920;
+      var height = parseInt(host.getAttribute("data-height") || root.getAttribute("data-height"), 10) || 1080;
+      canvas.width = width;
+      canvas.height = height;
+
+      // Layering: data-* on host < mount variables < URL query (standalone only)
+      var vars = {};
+      try {
+        vars = (typeof __hyperframes !== "undefined" && __hyperframes.getVariables) ? (__hyperframes.getVariables() || {}) : {};
+      } catch (e) { vars = {}; }
+      var query = {};
+      if (host === root) {
+        new URLSearchParams(window.location.search).forEach(function (v, k) {
+          query[k.replace(/-([a-z])/g, function (_, c) { return c.toUpperCase(); })] = v;
+        });
+      }
+      var params = HyperBloom.parseConfig(host, Object.assign({}, vars, query));
+      if (!params.duration) params.duration = HyperBloom.DEFAULTS.duration;
+
+      // Locate runtime-owned <video> clips in the parent composition.
+      var all = Array.prototype.slice.call(document.documentElement.querySelectorAll("video"));
+      var norm = function (s) { return String(s || "").trim().replace(/^\.\//, ""); };
+      function findVideo(ref) {
+        if (!ref) return null;
+        if (ref.charAt(0) === "#") return document.documentElement.querySelector(ref);
+        var want = norm(ref);
+        for (var i = 0; i < all.length; i++) {
+          var src = norm(all[i].getAttribute("src"));
+          if (src === want || src.endsWith("/" + want)) return all[i];
+        }
+        return null;
+      }
+      var videoA = findVideo(params.videoSrc);
+      var videoB = findVideo(params.videoNext);
+      if (videoA) params.videoA = videoA;
+      if (videoB) params.videoB = videoB;
+
+      var inst = HyperBloom.createInstance(canvas, params);
+
+      // Appearance curve: After Effects style cubic-bezier string or any GSAP ease name.
+      var curve = String(inst.params.curve || "none").trim();
+      var ease;
+      if (/^-?[\d.]+\s*,\s*-?[\d.]+\s*,\s*-?[\d.]+\s*,\s*-?[\d.]+$/.test(curve)) {
+        gsap.registerPlugin(CustomEase);
+        ease = CustomEase.create("hb-" + curve.replace(/[^\d.-]+/g, "_"), curve.replace(/\s+/g, ""));
+      } else {
+        ease = gsap.parseEase(curve) || gsap.parseEase("none");
+      }
+
+      var duration = Math.max(0.01, Number(inst.params.duration));
+      var slot = Math.max(duration, parseFloat(host.getAttribute("data-duration") || host.getAttribute("data-hf-authored-duration")) || duration);
+      var state = { time: 0, rawProgress: 0, easedProgress: 0 };
+
+      function renderFrame(easedProgress, timelineTime) {
+        state.easedProgress = easedProgress;
+        HyperBloom.renderAtProgress(inst, easedProgress, timelineTime);
+      }
+      function update() {
+        state.rawProgress = Math.min(Math.max(state.time / duration, 0), 1);
+        renderFrame(state.rawProgress <= 0 ? 0 : ease(state.rawProgress), state.time);
+      }
+
+      // One linear clock over the whole slot: the ink completes at `duration`,
+      // and video frames keep updating for the rest of the slot. The clock is a
+      // function-valued property, so GSAP calls the setter on every render even
+      // when the runtime seeks with callbacks (onUpdate) suppressed.
+      var clock = {
+        time: function (v) {
+          if (arguments.length) { state.time = v; update(); }
+          return state.time;
+        },
+      };
+      var tl = gsap.timeline({ paused: true });
+      tl.fromTo(clock, { time: 0 }, { time: slot, duration: slot, ease: "none" }, 0);
+
+      // Redraw the current state when a video frame becomes available after the
+      // timeline seek (event-driven; output still depends only on timeline time).
+      var redraw = function () { HyperBloom.draw(inst, state.easedProgress); };
+      var sources = [inst.params.videoA, inst.params.videoB].filter(function (v) { return v && !v.__hbOwned; });
+      sources.forEach(function (v) {
+        v.addEventListener("seeked", redraw);
+        v.addEventListener("loadeddata", redraw);
+      });
+      function hasFrame(v) {
+        var f = v.nextElementSibling;
+        if (f && f.classList && f.classList.contains("__render_frame__") && f.complete && f.naturalWidth > 0) return true;
+        return v.readyState >= 2 && !v.seeking;
+      }
+      function isActive(v, t) {
+        var s = parseFloat(v.getAttribute("data-start")) || 0;
+        var d = parseFloat(v.getAttribute("data-duration"));
+        return t >= s && t < s + (isFinite(d) ? d : Infinity);
+      }
+      function frameReady(v) {
+        return new Promise(function (res) {
+          var done = function () {
+            v.removeEventListener("seeked", done);
+            v.removeEventListener("loadeddata", done);
+            res();
+          };
+          v.addEventListener("seeked", done);
+          v.addEventListener("loadeddata", done);
+          setTimeout(done, 2000); // safety timeout so a broken source never stalls capture
+        });
+      }
+      // Hold the frame capture until every active source video has a decoded
+      // frame for this seek, then redraw with it.
+      window.addEventListener("hf-seek", function (e) {
+        redraw();
+        var t = e.detail ? e.detail.time : 0;
+        var pending = sources.filter(function (v) { return isActive(v, t) && !hasFrame(v); });
+        if (pending.length && e.detail && e.detail.waitUntil) {
+          e.detail.waitUntil(Promise.all(pending.map(frameReady)).then(redraw));
+        }
+      });
+
+      update();
+      window.__hbInstances = window.__hbInstances || [];
+      window.__hbInstances.push(inst);
+      window.__timelines["hyperbloom"] = tl;
+    })();
+  </script>
+</template>

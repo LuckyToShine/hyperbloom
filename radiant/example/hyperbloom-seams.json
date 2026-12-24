@@ -1,0 +1,566 @@
+[
+  {
+    "seamId": "seam_01",
+    "fromClip": "c01_riser_a",
+    "toClip": "c02_riser_b",
+    "cutTime": 14.25,
+    "start": 14.25,
+    "duration": 0.25,
+    "frames": 15,
+    "mode": "post",
+    "asset": "assets/transitions/seam_01.mp4",
+    "style": "bloom-center",
+    "direction": "center",
+    "mirror": "hflip",
+    "blendMode": "normal (opaque baked composite)",
+    "seed": 7862,
+    "sourceFrames": {
+      "c01_riser_a": [
+        29,
+        29
+      ],
+      "c02_riser_b": [
+        0,
+        14
+      ]
+    },
+    "renderFrames": [
+      855,
+      869
+    ]
+  },
+  {
+    "seamId": "seam_02",
+    "fromClip": "c02_riser_b",
+    "toClip": "c03_riser_c",
+    "cutTime": 15.95,
+    "start": 15.7,
+    "duration": 0.25,
+    "frames": 15,
+    "mode": "pre",
+    "asset": "assets/transitions/seam_02.mp4",
+    "style": "sweep",
+    "direction": "sweep-up",
+    "mirror": "none",
+    "blendMode": "normal (opaque baked composite)",
+    "seed": 523,
+    "sourceFrames": {
+      "c02_riser_b": [
+        87,
+        101
+      ],
+      "c03_riser_c": [
+        0,
+        0
+      ]
+    },
+    "renderFrames": [
+      942,
+      956
+    ]
+  },
+  {
+    "seamId": "seam_03",
+    "fromClip": "c03_riser_c",
+    "toClip": "c04_bar01",
+    "cutTime": 16.558,
+    "start": 16.274667,
+    "duration": 0.283333,
+    "frames": 17,
+    "mode": "pre",
+    "asset": "assets/transitions/seam_03.mp4",
+    "style": "path-slash",
+    "direction": "slash-bottom-right-to-top-left",
+    "mirror": "hflip",
+    "blendMode": "normal (opaque baked composite)",
+    "seed": 132,
+    "sourceFrames": {
+      "c03_riser_c": [
+        20,
+        36
+      ],
+      "c04_bar01": [
+        0,
+        0
+      ]
+    },
+    "renderFrames": [
+      977,
+      993
+    ]
+  },
+  {
+    "seamId": "seam_04",
+    "fromClip": "c04_bar01",
+    "toClip": "c05_bar02",
+    "cutTime": 17.97,
+    "skipped": true,
+    "reason": "post: impact frame in c05_bar02; pre: impact frame in c04_bar01"
+  },
+  {
+    "seamId": "seam_05",
+    "fromClip": "c05_bar02",
+    "toClip": "c06_bar03",
+    "cutTime": 19.382,
+    "start": 19.098667,
+    "duration": 0.283333,
+    "frames": 17,
+    "mode": "pre",
+    "asset": "assets/transitions/seam_05.mp4",
+    "style": "sweep",
+    "direction": "sweep-62deg",
+    "mirror": "none",
+    "blendMode": "normal (opaque baked composite)",
+    "seed": 5866,
+    "sourceFrames": {
+      "c05_bar02": [
+        67,
+        83
+      ],
+      "c06_bar03": [
+        0,
+        0
+      ]
+    },
+    "renderFrames": [
+      1146,
+      1162
+    ]
+  },
+  {
+    "seamId": "seam_06",
+    "fromClip": "c06_bar03",
+    "toClip": "c07_bar04",
+    "cutTime": 20.794,
+    "start": 20.794,
+    "duration": 0.25,
+    "frames": 15,
+    "mode": "post",
+    "asset": "assets/transitions/seam_06.mp4",
+    "style": "bloom-corner",
+    "direction": "off-bottom-left",
+    "mirror": "vflip",
+    "blendMode": "normal (opaque baked composite)",
+    "seed": 6304,
+    "sourceFrames": {
+      "c06_bar03": [
+        84,
+        84
+      ],
+      "c07_bar04": [
+        0,
+        14
+      ]
+    },
+    "renderFrames": [
+      1248,
+      1262
+    ]
+  },
+  {
+    "seamId": "seam_07",
+    "fromClip": "c07_bar04",
+    "toClip": "c08_bar05",
+    "cutTime": 22.206,
+    "start": 21.872667,
+    "duration": 0.333333,
+    "frames": 20,
+    "mode": "pre",
+    "asset": "assets/transitions/seam_07.mp4",
+    "style": "path-swirl",
+    "direction": "swirl-ccw",
+    "mirror": "vflip",
+    "blendMode": "normal (opaque baked composite)",
+    "seed": 6136,
+    "sourceFrames": {
+      "c07_bar04": [
+        65,
+        84
+      ],
+      "c08_bar05": [
+        0,
+        0
+      ]
+    },
+    "renderFrames": [
+      1313,
+      1332
+    ]
+  },
+  {
+    "seamId": "seam_08",
+    "fromClip": "c08_bar05",
+    "toClip": "c09_bar06",
+    "cutTime": 23.618,
+    "start": 23.334667,
+    "duration": 0.283333,
+    "frames": 17,
+    "mode": "pre",
+    "asset": "assets/transitions/seam_08.mp4",
+    "style": "bloom-corner",
+    "direction": "corner-bottom-left",
+    "mirror": "vflip",
+    "blendMode": "normal (opaque baked composite)",
+    "seed": 407,
+    "sourceFrames": {
+      "c08_bar05": [
+        68,
+        84
+      ],
+      "c09_bar06": [
+        0,
+        0
+      ]
+    },
+    "renderFrames": [
+      1401,
+      1417
+    ]
+  },
+  {
+    "seamId": "seam_09",
+    "fromClip": "c09_bar06",
+    "toClip": "c10_bar07",
+    "cutTime": 25.03,
+    "skipped": true,
+    "reason": "pre: impact frame in c09_bar06; post: impact frame in c10_bar07"
+  },
+  {
+    "seamId": "seam_10",
+    "fromClip": "c10_bar07",
+    "toClip": "c11_bar08",
+    "cutTime": 26.442,
+    "start": 26.442,
+    "duration": 0.3,
+    "frames": 18,
+    "mode": "post",
+    "asset": "assets/transitions/seam_10.mp4",
+    "style": "path-slash",
+    "direction": "slash-bottom-left-to-top-right",
+    "mirror": "none",
+    "blendMode": "normal (opaque baked composite)",
+    "seed": 2250,
+    "sourceFrames": {
+      "c10_bar07": [
+        84,
+        84
+      ],
+      "c11_bar08": [
+        0,
+        17
+      ]
+    },
+    "renderFrames": [
+      1587,
+      1604
+    ]
+  },
+  {
+    "seamId": "seam_11",
+    "fromClip": "c11_bar08",
+    "toClip": "c12_bar09",
+    "cutTime": 27.853,
+    "start": 27.853,
+    "duration": 0.266667,
+    "frames": 16,
+    "mode": "post",
+    "asset": "assets/transitions/seam_11.mp4",
+    "style": "sweep",
+    "direction": "sweep-down",
+    "mirror": "hvflip",
+    "blendMode": "normal (opaque baked composite)",
+    "seed": 4259,
+    "sourceFrames": {
+      "c11_bar08": [
+        84,
+        84
+      ],
+      "c12_bar09": [
+        0,
+        15
+      ]
+    },
+    "renderFrames": [
+      1672,
+      1687
+    ]
+  },
+  {
+    "seamId": "seam_12",
+    "fromClip": "c12_bar09",
+    "toClip": "c13_bar10",
+    "cutTime": 29.265,
+    "start": 28.931667,
+    "duration": 0.333333,
+    "frames": 20,
+    "mode": "pre",
+    "asset": "assets/transitions/seam_12.mp4",
+    "style": "path-slash",
+    "direction": "slash-top-left-to-bottom-right",
+    "mirror": "vflip",
+    "blendMode": "normal (opaque baked composite)",
+    "seed": 8343,
+    "sourceFrames": {
+      "c12_bar09": [
+        64,
+        83
+      ],
+      "c13_bar10": [
+        0,
+        0
+      ]
+    },
+    "renderFrames": [
+      1736,
+      1755
+    ]
+  },
+  {
+    "seamId": "seam_13",
+    "fromClip": "c13_bar10",
+    "toClip": "c14_bar11",
+    "cutTime": 30.677,
+    "start": 30.377,
+    "duration": 0.3,
+    "frames": 18,
+    "mode": "pre",
+    "asset": "assets/transitions/seam_13.mp4",
+    "style": "bloom-corner",
+    "direction": "corner-top-right",
+    "mirror": "hflip",
+    "blendMode": "normal (opaque baked composite)",
+    "seed": 3098,
+    "sourceFrames": {
+      "c13_bar10": [
+        67,
+        84
+      ],
+      "c14_bar11": [
+        0,
+        0
+      ]
+    },
+    "renderFrames": [
+      1823,
+      1840
+    ]
+  },
+  {
+    "seamId": "seam_14",
+    "fromClip": "c14_bar11",
+    "toClip": "c15_bar12",
+    "cutTime": 32.089,
+    "skipped": true,
+    "reason": "pre: impact frame in c14_bar11; post: impact frame in c15_bar12"
+  },
+  {
+    "seamId": "seam_15",
+    "fromClip": "c15_bar12",
+    "toClip": "c16_bar13",
+    "cutTime": 33.501,
+    "start": 33.234333,
+    "duration": 0.266667,
+    "frames": 16,
+    "mode": "pre",
+    "asset": "assets/transitions/seam_15.mp4",
+    "style": "sweep",
+    "direction": "sweep-118deg",
+    "mirror": "hflip",
+    "blendMode": "normal (opaque baked composite)",
+    "seed": 7223,
+    "sourceFrames": {
+      "c15_bar12": [
+        69,
+        84
+      ],
+      "c16_bar13": [
+        0,
+        0
+      ]
+    },
+    "renderFrames": [
+      1995,
+      2010
+    ]
+  },
+  {
+    "seamId": "seam_16",
+    "fromClip": "c16_bar13",
+    "toClip": "c17_bar14",
+    "cutTime": 34.913,
+    "start": 34.613,
+    "duration": 0.3,
+    "frames": 18,
+    "mode": "pre",
+    "asset": "assets/transitions/seam_16.mp4",
+    "style": "path-swirl",
+    "direction": "swirl-ccw",
+    "mirror": "hflip",
+    "blendMode": "normal (opaque baked composite)",
+    "seed": 5731,
+    "sourceFrames": {
+      "c16_bar13": [
+        66,
+        83
+      ],
+      "c17_bar14": [
+        0,
+        0
+      ]
+    },
+    "renderFrames": [
+      2077,
+      2094
+    ]
+  },
+  {
+    "seamId": "seam_17",
+    "fromClip": "c17_bar14",
+    "toClip": "c18_bar15",
+    "cutTime": 36.325,
+    "start": 36.325,
+    "duration": 0.266667,
+    "frames": 16,
+    "mode": "post",
+    "asset": "assets/transitions/seam_17.mp4",
+    "style": "bloom-corner",
+    "direction": "corner-top-right",
+    "mirror": "hflip",
+    "blendMode": "normal (opaque baked composite)",
+    "seed": 4626,
+    "sourceFrames": {
+      "c17_bar14": [
+        84,
+        84
+      ],
+      "c18_bar15": [
+        0,
+        15
+      ]
+    },
+    "renderFrames": [
+      2180,
+      2195
+    ]
+  },
+  {
+    "seamId": "seam_18",
+    "fromClip": "c18_bar15",
+    "toClip": "c19_bars16_17",
+    "cutTime": 37.737,
+    "start": 37.437,
+    "duration": 0.3,
+    "frames": 18,
+    "mode": "pre",
+    "asset": "assets/transitions/seam_18.mp4",
+    "style": "path-swirl",
+    "direction": "swirl-cw",
+    "mirror": "none",
+    "blendMode": "normal (opaque baked composite)",
+    "seed": 495,
+    "sourceFrames": {
+      "c18_bar15": [
+        67,
+        84
+      ],
+      "c19_bars16_17": [
+        0,
+        0
+      ]
+    },
+    "renderFrames": [
+      2247,
+      2264
+    ]
+  },
+  {
+    "seamId": "seam_19",
+    "fromClip": "c19_bars16_17",
+    "toClip": "c20_bar18_ko",
+    "cutTime": 40.561,
+    "start": 40.561,
+    "duration": 0.283333,
+    "frames": 17,
+    "mode": "post",
+    "asset": "assets/transitions/seam_19.mp4",
+    "style": "sweep",
+    "direction": "sweep-left",
+    "mirror": "hvflip",
+    "blendMode": "normal (opaque baked composite)",
+    "seed": 6950,
+    "sourceFrames": {
+      "c19_bars16_17": [
+        168,
+        168
+      ],
+      "c20_bar18_ko": [
+        0,
+        16
+      ]
+    },
+    "renderFrames": [
+      2434,
+      2450
+    ]
+  },
+  {
+    "seamId": "seam_20",
+    "fromClip": "c20_bar18_ko",
+    "toClip": "c21_slowmo",
+    "cutTime": 41.973,
+    "start": 41.673,
+    "duration": 0.3,
+    "frames": 18,
+    "mode": "pre",
+    "asset": "assets/transitions/seam_20.mp4",
+    "style": "bloom-center",
+    "direction": "center",
+    "mirror": "hvflip",
+    "blendMode": "normal (opaque baked composite)",
+    "seed": 8274,
+    "sourceFrames": {
+      "c20_bar18_ko": [
+        67,
+        84
+      ],
+      "c21_slowmo": [
+        0,
+        0
+      ]
+    },
+    "renderFrames": [
+      2501,
+      2518
+    ]
+  },
+  {
+    "seamId": "seam_21",
+    "fromClip": "c21_slowmo",
+    "toClip": "c22_outro",
+    "cutTime": 44.797,
+    "start": 44.797,
+    "duration": 0.283333,
+    "frames": 17,
+    "mode": "post",
+    "asset": "assets/transitions/seam_21.mp4",
+    "style": "path-slash",
+    "direction": "slash-top-left-to-bottom-right",
+    "mirror": "vflip",
+    "blendMode": "normal (opaque baked composite)",
+    "seed": 2349,
+    "sourceFrames": {
+      "c21_slowmo": [
+        168,
+        168
+      ],
+      "c22_outro": [
+        0,
+        16
+      ]
+    },
+    "renderFrames": [
+      2688,
+      2704
+    ]
+  }
+]

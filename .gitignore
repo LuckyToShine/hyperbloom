@@ -1,0 +1,15 @@
+# renders and caches
+renders/
+.hyperbloom-build/
+.cache/
+.transcode-cache/
+.hyperframes/
+.waveform-cache/
+node_modules/
+*.log
+tmp/
+temp/
+.DS_Store
+
+# demo footage of unknown origin: bring your own assets/1.mp4..3.mp4
+assets/*.mp4

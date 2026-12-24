@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>HyperBloom demo</title>
+    <script src="scripts/vendor/gsap.min.js"></script>
+    <style>
+      html,
+      body {
+        margin: 0;
+        background: #000;
+      }
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #000;
+      }
+      /* Source clips for the WebGL block: timed and frame-extracted by HyperFrames,
+         but never shown directly (the block samples them as textures). */
+      #root video.hb-source {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1920px;
+        height: 1080px;
+        object-fit: cover;
+        opacity: 0;
+        z-index: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="16"
+      data-fps="30"
+      data-width="1920"
+      data-height="1080"
+    >
+      <!-- Video sources -->
+      <video
+        id="src-clip1"
+        class="clip hb-source"
+        src="assets/1.mp4"
+        data-media-start="12"
+        data-start="7.5"
+        data-duration="4"
+        data-track-index="2"
+        muted
+        playsinline
+      ></video>
+      <video
+        id="src-clip2"
+        class="clip hb-source"
+        src="assets/2.mp4"
+        data-media-start="29.5"
+        data-start="11.5"
+        data-duration="4.5"
+        data-track-index="2"
+        muted
+        playsinline
+      ></video>
+      <video
+        id="src-clip3"
+        class="clip hb-source"
+        src="assets/3.mp4"
+        data-start="11.5"
+        data-duration="4.5"
+        data-track-index="3"
+        muted
+        playsinline
+      ></video>
+
+      <!-- Scene 1: Bloom Mode, pure multicolour simulation on black -->
+      <div
+        id="ink-bloom"
+        data-composition-id="ink-bloom"
+        data-composition-src="compositions/hyperbloom.html"
+        data-start="0"
+        data-duration="3.5"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        data-mode="bloom"
+        data-origin="0.5,0.5"
+        data-output="simulation"
+        data-color-mode="multi"
+        data-bg-color="#000000"
+        data-ink-duration="3.2"
+        data-seed="42"
+        style="z-index: 1"
+      ></div>
+
+      <!-- Scene 2: Mask path Mode, looping calligraphic stroke -->
+      <div
+        id="ink-path"
+        data-composition-id="ink-path"
+        data-composition-src="compositions/hyperbloom.html"
+        data-start="3.5"
+        data-duration="4"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        data-mode="path"
+        data-path="0.06,0.82; 0.22,0.62; 0.42,0.48; 0.62,0.40; 0.74,0.52; 0.66,0.70; 0.50,0.64; 0.52,0.40; 0.70,0.24; 0.94,0.16"
+        data-output="simulation"
+        data-color-mode="multi"
+        data-bg-color="#000000"
+        data-ink-duration="3.8"
+        data-curve="0.33,0.1,0.3,1"
+        data-seed="7"
+        style="z-index: 1"
+      ></div>
+
+      <!-- Scene 3: Direction Mode, ink rises and reveals clip 1 hugging its luminance -->
+      <div
+        id="ink-matte"
+        data-composition-id="ink-matte"
+        data-composition-src="compositions/hyperbloom.html"
+        data-start="7.5"
+        data-duration="4"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        data-mode="direction"
+        data-direction="up"
+        data-output="matte"
+        data-texture-strength="80"
+        data-video-src="./assets/1.mp4"
+        data-fringe="0.3"
+        data-ink-duration="3.4"
+        data-curve="0.45,0,0.25,1"
+        data-seed="11"
+        style="z-index: 1"
+      ></div>
+
+      <!-- Scene 4: Bloom transition clip 2 -> clip 3 with a neon fringe -->
+      <div
+        id="ink-transition"
+        data-composition-id="ink-transition"
+        data-composition-src="compositions/hyperbloom.html"
+        data-start="11.5"
+        data-duration="4.5"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        data-mode="bloom"
+        data-origin="0.62,0.45"
+        data-output="transition"
+        data-fringe="0.45"
+        data-video-src="./assets/2.mp4"
+        data-video-next="./assets/3.mp4"
+        data-ink-duration="3.6"
+        data-curve="0.5,0,0.2,1"
+        data-seed="23"
+        style="z-index: 1"
+      ></div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>
