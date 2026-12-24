@@ -1,0 +1,43 @@
+{
+  "name": "halftone-block-reveal",
+  "type": "hyperframes:block",
+  "title": "Halftone Block Reveal",
+  "description": "Text condenses out of a 45-degree dot matrix, punched by a solid halftone block flash.",
+  "tags": [
+    "kinetic-type",
+    "text-effect",
+    "halftone"
+  ],
+  "dimensions": {
+    "width": 1920,
+    "height": 1080
+  },
+  "duration": 0.5,
+  "files": [
+    {
+      "path": "../../compositions/halftone-block-reveal.html",
+      "target": "compositions/halftone-block-reveal.html",
+      "type": "hyperframes:composition"
+    },
+    {
+      "path": "../../vendor/gsap.min.js",
+      "target": "vendor/gsap.min.js",
+      "type": "hyperframes:asset"
+    },
+    {
+      "path": "../../lib/manifest.js",
+      "target": "lib/manifest.js",
+      "type": "hyperframes:asset"
+    },
+    {
+      "path": "../../lib/core.js",
+      "target": "lib/core.js",
+      "type": "hyperframes:asset"
+    },
+    {
+      "path": "../../lib/presets/halftone-block-reveal.js",
+      "target": "lib/presets/halftone-block-reveal.js",
+      "type": "hyperframes:asset"
+    }
+  ]
+}

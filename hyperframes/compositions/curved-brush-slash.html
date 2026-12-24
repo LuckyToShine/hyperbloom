@@ -1,0 +1,43 @@
+<!--
+  Curved Brush Slash. A curved dry-brush stroke slashes across and leaves the next shot behind it.
+
+  Mount it above both scenes, for exactly the seam, with an id of its own per use:
+    <div id="fx-1" data-composition-id="fx-1"
+         data-composition-src="compositions/curved-brush-slash.html"
+         data-start="2" data-duration="0.25" data-width="1920" data-height="1080"
+         data-from="#scene-a" data-to="#scene-b" style="z-index: 10"></div>
+
+  Parameters (data-* on the host, or the camelCase names in data-variable-values, which win):
+    data-seed data-direction data-edge-thickness data-prismatic data-primary-color
+    data-secondary-color data-curve data-curvature data-bristle
+
+  #scene-a and #scene-b are full-frame elements of the parent, B stacked above A, both mounted for
+  the whole seam. The block drives their clip-path, filter and transform: animate their children,
+  not the scenes themselves.
+-->
+<template>
+  <style>
+    #curved-brush-slash-root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+  </style>
+  <div id="curved-brush-slash-root" data-composition-id="curved-brush-slash" data-width="1920" data-height="1080"></div>
+  <script src="../vendor/gsap.min.js"></script>
+  <script src="../lib/manifest.js"></script>
+  <script src="../lib/core.js"></script>
+  <script src="../lib/presets/curved-brush-slash.js"></script>
+  <script>
+    (function () {
+      window.__timelines = window.__timelines || {};
+      window.__timelines["curved-brush-slash"] = HyperbloomFX.mountBlock(
+        "curved-brush-slash",
+        document.getElementById("curved-brush-slash-root"),
+        gsap.timeline({ paused: true }),
+        window.__hyperframes,
+      );
+    })();
+  </script>
+</template>

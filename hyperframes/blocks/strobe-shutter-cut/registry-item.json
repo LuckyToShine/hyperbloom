@@ -1,0 +1,42 @@
+{
+  "name": "strobe-shutter-cut",
+  "type": "hyperframes:block",
+  "title": "Strobe Shutter Cut",
+  "description": "Shutter blades slam closed and open on the next shot with a brief strobe.",
+  "tags": [
+    "transition",
+    "seam-overlays"
+  ],
+  "dimensions": {
+    "width": 1920,
+    "height": 1080
+  },
+  "duration": 0.1667,
+  "files": [
+    {
+      "path": "../../compositions/strobe-shutter-cut.html",
+      "target": "compositions/strobe-shutter-cut.html",
+      "type": "hyperframes:composition"
+    },
+    {
+      "path": "../../vendor/gsap.min.js",
+      "target": "vendor/gsap.min.js",
+      "type": "hyperframes:asset"
+    },
+    {
+      "path": "../../lib/manifest.js",
+      "target": "lib/manifest.js",
+      "type": "hyperframes:asset"
+    },
+    {
+      "path": "../../lib/core.js",
+      "target": "lib/core.js",
+      "type": "hyperframes:asset"
+    },
+    {
+      "path": "../../lib/presets/strobe-shutter-cut.js",
+      "target": "lib/presets/strobe-shutter-cut.js",
+      "type": "hyperframes:asset"
+    }
+  ]
+}

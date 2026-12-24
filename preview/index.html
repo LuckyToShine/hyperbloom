@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hyperbloom preset gallery</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="gallery.css" />
+  </head>
+  <body>
+    <header class="top">
+      <h1>Hyperbloom preset gallery</h1>
+      <p class="keys">
+        <span><kbd>Space</kbd> play or pause</span>
+        <span><kbd>Left</kbd> <kbd>Right</kbd> one frame</span>
+        <span><kbd>Home</kbd> <kbd>End</kbd> first or last frame</span>
+      </p>
+    </header>
+
+    <main>
+      <section class="live" aria-labelledby="preset-name">
+        <div class="viewport" id="viewport" role="img" aria-label="Transition preview">
+          <div class="frame" id="frame">
+            <div class="scene" id="scene-a">
+              <!-- Scene A: dunes at noon. Light, warm, curved. -->
+              <svg viewBox="0 0 1280 720" aria-hidden="true">
+                <rect width="1280" height="720" fill="#f6dfb4" />
+                <rect y="120" width="1280" height="70" fill="#f9e8c8" />
+                <rect y="236" width="1280" height="34" fill="#fbeed6" />
+                <circle cx="930" cy="210" r="96" fill="#fffaf0" />
+                <path d="M0 380C180 300 330 330 520 372S900 420 1280 300V720H0Z" fill="#e8a765" />
+                <path d="M520 372C640 398 760 408 880 396 800 450 640 500 420 520 500 470 540 420 520 372Z" fill="#cf8447" />
+                <path d="M0 500C240 420 430 470 660 520S1090 560 1280 470V720H0Z" fill="#d9834a" />
+                <path d="M660 520C800 552 930 560 1040 544 960 600 780 650 560 660 650 610 690 570 660 520Z" fill="#b3602f" />
+                <path d="M0 630C260 570 520 610 760 650S1130 680 1280 640V720H0Z" fill="#8f4524" />
+                <path d="M0 560q90-26 180-8M20 590q90-26 200-4M300 556q80 0 150 22M900 610q100 10 190-14M960 640q100 6 200-20" fill="none" stroke="#f2b983" stroke-width="5" stroke-linecap="round" />
+                <text x="64" y="214" fill="#8f4524">A</text>
+              </svg>
+            </div>
+            <div class="scene" id="scene-b">
+              <!-- Scene B: a harbour at night. Dark, cool, rectangular. -->
+              <svg viewBox="0 0 1280 720" aria-hidden="true">
+                <defs>
+                  <pattern id="lit" width="44" height="52" patternUnits="userSpaceOnUse">
+                    <rect x="10" y="12" width="10" height="18" fill="#bfeee6" />
+                    <rect x="28" y="12" width="10" height="18" fill="#1d5a6b" />
+                    <rect x="10" y="38" width="28" height="4" fill="#164655" />
+                  </pattern>
+                </defs>
+                <rect width="1280" height="720" fill="#07222f" />
+                <rect y="300" width="1280" height="190" fill="#0c3443" />
+                <g fill="#103f50">
+                  <rect x="60" y="250" width="170" height="240" />
+                  <rect x="480" y="190" width="130" height="300" />
+                  <rect x="1010" y="230" width="210" height="260" />
+                </g>
+                <g fill="#0a2b39">
+                  <rect x="250" y="130" width="198" height="364" />
+                  <rect x="640" y="78" width="154" height="416" />
+                  <rect x="820" y="286" width="176" height="208" />
+                </g>
+                <g fill="url(#lit)">
+                  <rect x="264" y="156" width="176" height="312" />
+                  <rect x="660" y="104" width="132" height="364" />
+                  <rect x="836" y="312" width="132" height="156" />
+                </g>
+                <path d="M1000 494V96h26v398M1013 110H1240M1013 96l120-44 107 58M1190 110v96" fill="none" stroke="#e7ff7a" stroke-width="7" />
+                <rect x="1158" y="206" width="66" height="42" fill="#e7ff7a" />
+                <rect y="490" width="1280" height="230" fill="#041821" />
+                <g fill="#2b8f94">
+                  <rect x="270" y="520" width="150" height="7" /><rect x="300" y="556" width="96" height="7" />
+                  <rect x="660" y="520" width="130" height="7" /><rect x="640" y="556" width="176" height="7" />
+                  <rect x="684" y="592" width="84" height="7" /><rect x="844" y="538" width="110" height="7" />
+                </g>
+                <rect x="1150" y="530" width="84" height="7" fill="#e7ff7a" />
+                <text x="64" y="214" fill="#bfeee6">B</text>
+              </svg>
+            </div>
+            <div class="overlay" id="overlay"></div>
+          </div>
+        </div>
+
+        <p class="problem" id="problem" role="alert" hidden></p>
+
+        <div class="exposure">
+          <div class="cells" id="cells" aria-hidden="true"></div>
+          <input id="scrub" type="range" min="0" max="1" step="1" value="0" aria-label="Scrub through the transition" />
+          <div class="ticks" id="ticks" aria-hidden="true"></div>
+        </div>
+
+        <div class="transport">
+          <div class="buttons" role="group" aria-label="Playback">
+            <button type="button" id="back" aria-label="Back one frame">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M14 4 7 10l7 6zM4 4h2v12H4z" /></svg>
+            </button>
+            <button type="button" id="play">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path id="play-icon" d="M5 3l12 7-12 7z" /></svg>
+              <span id="play-label">Play</span>
+            </button>
+            <button type="button" id="forward" aria-label="Forward one frame">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m6 4 7 6-7 6zM14 4h2v12h-2z" /></svg>
+            </button>
+            <button type="button" id="loop" aria-pressed="true">Loop</button>
+          </div>
+          <div class="buttons" id="speeds" role="group" aria-label="Playback speed">
+            <button type="button" data-speed="1" aria-pressed="true">1x</button>
+            <button type="button" data-speed="0.5" aria-pressed="false">0.5x</button>
+            <button type="button" data-speed="0.25" aria-pressed="false">0.25x</button>
+          </div>
+          <p class="readout"><b id="frame-number">Frame 0 of 0</b> <span id="progress">p 0.00</span></p>
+        </div>
+
+        <div class="about">
+          <h2 id="preset-name">Loading presets</h2>
+          <div class="badges" id="badges"></div>
+          <p id="description"></p>
+          <p class="warning" id="flash-warning" hidden>
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 19 18H1zM9 8v5h2V8zm0 6v2h2v-2z" fill-rule="evenodd" /></svg>
+            <span><b>Flashing light.</b> This preset strobes when played, so it never starts on its own and looping is off.</span>
+          </p>
+        </div>
+      </section>
+
+      <nav class="presets" id="presets" aria-label="Presets"></nav>
+
+      <section class="controls" aria-label="Preset controls">
+        <fieldset>
+          <legend>Colour</legend>
+          <div class="palettes" id="palettes"></div>
+          <div class="pair" id="colours"></div>
+          <label class="check"><input type="checkbox" id="prismatic" /> <span>Prismatic edge</span></label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Variation</legend>
+          <div class="seed">
+            <label for="seed">Seed</label>
+            <input type="number" id="seed" step="1" inputmode="numeric" />
+            <button type="button" id="seed-previous">Previous</button>
+            <button type="button" id="seed-next">Next</button>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Shape and timing</legend>
+          <div id="params"></div>
+        </fieldset>
+
+        <fieldset>
+          <legend>HyperFrames</legend>
+          <label for="snippet">Mount snippet with your changes</label>
+          <textarea id="snippet" readonly rows="9" spellcheck="false"></textarea>
+          <button type="button" class="primary" id="copy">Copy mount snippet</button>
+          <p class="status" id="copy-status" role="status"></p>
+        </fieldset>
+      </section>
+    </main>
+
+    <!-- Outside main, so the sticky preview never sits above the LUTs as if it showed them. -->
+    <section class="luts" aria-labelledby="luts-name">
+      <h2 id="luts-name">Colour LUTs</h2>
+      <p>
+        Optional 33-point <code>.cube</code> files to grade footage alongside a preset. A LUT only changes colour, and the
+        preview on this page does not apply them. They are also in the <code>luts</code> folder of the pack.
+      </p>
+      <ul id="luts"></ul>
+    </section>
+
+    <noscript><p class="problem">The gallery needs JavaScript to draw the transitions.</p></noscript>
+    <script src="../hyperframes/vendor/gsap.min.js"></script>
+    <script src="../hyperframes/lib/manifest.js"></script>
+    <script src="../hyperframes/lib/core.js"></script>
+    <script src="gallery.js"></script>
+  </body>
+</html>

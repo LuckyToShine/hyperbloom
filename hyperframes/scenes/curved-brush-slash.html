@@ -1,0 +1,47 @@
+<template>
+  <style>
+    #scene-curved-brush-slash-root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #b9f2d3;
+    }
+    .scene-curved-brush-slash-art {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+    .scene-curved-brush-slash-name {
+      visibility: hidden;
+      position: absolute;
+      left: 192px;
+      bottom: 150px;
+      margin: 0;
+      color: #111111;
+      font: 400 124px/1.04 "Archivo Black", sans-serif;
+      letter-spacing: -0.02em;
+    }
+  </style>
+  <div id="scene-curved-brush-slash-root" data-composition-id="scene-curved-brush-slash" data-width="1920" data-height="1080">
+    <svg class="scene-curved-brush-slash-art" data-layout-allow-overflow viewBox="0 0 1920 1080" aria-hidden="true">
+    <g id="art-ribbons"><path d="M1330 -80h110l-240 1240h-110z" fill="#111111" />
+    <path d="M1540 -80h110l-240 1240h-110z" fill="#1f4bff" />
+    <path d="M1750 -80h110l-240 1240h-110z" fill="#111111" />
+    <path d="M1960 -80h110l-240 1240h-110z" fill="#111111" /></g>
+  </svg>
+    <h2 class="scene-curved-brush-slash-name" data-layout-allow-overlap data-layout-allow-occlusion>Curved<br />Brush Slash</h2>
+  </div>
+  <script src="../vendor/gsap.min.js"></script>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#art-ribbons", { x: 640 }, { x: 0, duration: 1.6, ease: "power2.out" }, 0);
+      // The title stays hidden during the seam: ink or flash crossing it would leave it unreadable.
+      tl.set(".scene-curved-brush-slash-name", { visibility: "visible" }, 0.25);
+      tl.fromTo(".scene-curved-brush-slash-name", { x: 260, clipPath: "inset(-10% 100% -10% -5%)" }, { x: 0, clipPath: "inset(-10% -5% -10% -5%)", duration: 0.5, ease: "power3.out" }, 0.25);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["scene-curved-brush-slash"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,43 @@
+<!--
+  Halftone Block Reveal. Text condenses out of a 45-degree dot matrix, punched by a solid halftone block flash.
+
+  Mount it above the scene it titles, with an id of its own per use:
+    <div id="fx-1" data-composition-id="fx-1"
+         data-composition-src="compositions/halftone-block-reveal.html"
+         data-start="2" data-duration="2" data-width="1920" data-height="1080"
+         data-text="HYPERBLOOM" style="z-index: 10"></div>
+
+  Parameters (data-* on the host, or the camelCase names in data-variable-values, which win):
+    data-seed data-direction data-edge-thickness data-prismatic data-primary-color
+    data-secondary-color data-curve data-dot-size data-glow data-flash-frames data-text
+    data-font-family
+
+  The reveal takes 30 frames at 60 fps, or data-length seconds, then the clean text holds for the rest
+  of the slot.
+-->
+<template>
+  <style>
+    #halftone-block-reveal-root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+  </style>
+  <div id="halftone-block-reveal-root" data-composition-id="halftone-block-reveal" data-width="1920" data-height="1080"></div>
+  <script src="../vendor/gsap.min.js"></script>
+  <script src="../lib/manifest.js"></script>
+  <script src="../lib/core.js"></script>
+  <script src="../lib/presets/halftone-block-reveal.js"></script>
+  <script>
+    (function () {
+      window.__timelines = window.__timelines || {};
+      window.__timelines["halftone-block-reveal"] = HyperbloomFX.mountBlock(
+        "halftone-block-reveal",
+        document.getElementById("halftone-block-reveal-root"),
+        gsap.timeline({ paused: true }),
+        window.__hyperframes,
+      );
+    })();
+  </script>
+</template>

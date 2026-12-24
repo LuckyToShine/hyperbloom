@@ -1,0 +1,42 @@
+{
+  "name": "crt-scanline-glitch",
+  "type": "hyperframes:block",
+  "title": "CRT Scanline Glitch",
+  "description": "Tube-style tearing and scanlines spike at the cut, then snap clean.",
+  "tags": [
+    "transition",
+    "seam-overlays"
+  ],
+  "dimensions": {
+    "width": 1920,
+    "height": 1080
+  },
+  "duration": 0.2667,
+  "files": [
+    {
+      "path": "../../compositions/crt-scanline-glitch.html",
+      "target": "compositions/crt-scanline-glitch.html",
+      "type": "hyperframes:composition"
+    },
+    {
+      "path": "../../vendor/gsap.min.js",
+      "target": "vendor/gsap.min.js",
+      "type": "hyperframes:asset"
+    },
+    {
+      "path": "../../lib/manifest.js",
+      "target": "lib/manifest.js",
+      "type": "hyperframes:asset"
+    },
+    {
+      "path": "../../lib/core.js",
+      "target": "lib/core.js",
+      "type": "hyperframes:asset"
+    },
+    {
+      "path": "../../lib/presets/crt-scanline-glitch.js",
+      "target": "lib/presets/crt-scanline-glitch.js",
+      "type": "hyperframes:asset"
+    }
+  ]
+}

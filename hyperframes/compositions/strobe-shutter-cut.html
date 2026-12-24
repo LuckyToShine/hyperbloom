@@ -1,0 +1,43 @@
+<!--
+  Strobe Shutter Cut. Shutter blades slam closed and open on the next shot with a brief strobe.
+
+  Mount it above both scenes, for exactly the seam, with an id of its own per use:
+    <div id="fx-1" data-composition-id="fx-1"
+         data-composition-src="compositions/strobe-shutter-cut.html"
+         data-start="2" data-duration="0.1667" data-width="1920" data-height="1080"
+         data-from="#scene-a" data-to="#scene-b" style="z-index: 10"></div>
+
+  Parameters (data-* on the host, or the camelCase names in data-variable-values, which win):
+    data-seed data-direction data-edge-thickness data-prismatic data-primary-color
+    data-secondary-color data-curve data-blades data-flash-count
+
+  #scene-a and #scene-b are full-frame elements of the parent, B stacked above A, both mounted for
+  the whole seam. The block drives their clip-path, filter and transform: animate their children,
+  not the scenes themselves.
+-->
+<template>
+  <style>
+    #strobe-shutter-cut-root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+  </style>
+  <div id="strobe-shutter-cut-root" data-composition-id="strobe-shutter-cut" data-width="1920" data-height="1080"></div>
+  <script src="../vendor/gsap.min.js"></script>
+  <script src="../lib/manifest.js"></script>
+  <script src="../lib/core.js"></script>
+  <script src="../lib/presets/strobe-shutter-cut.js"></script>
+  <script>
+    (function () {
+      window.__timelines = window.__timelines || {};
+      window.__timelines["strobe-shutter-cut"] = HyperbloomFX.mountBlock(
+        "strobe-shutter-cut",
+        document.getElementById("strobe-shutter-cut-root"),
+        gsap.timeline({ paused: true }),
+        window.__hyperframes,
+      );
+    })();
+  </script>
+</template>

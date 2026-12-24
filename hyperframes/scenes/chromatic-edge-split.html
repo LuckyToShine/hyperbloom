@@ -1,0 +1,41 @@
+<template>
+  <style>
+    #scene-chromatic-edge-split-root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .scene-chromatic-edge-split-art {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+    .scene-chromatic-edge-split-name {
+      position: absolute;
+      left: 192px;
+      bottom: 150px;
+      margin: 0;
+      color: #111111;
+      font: 400 124px/1.04 "Archivo Black", sans-serif;
+      letter-spacing: -0.02em;
+    }
+  </style>
+  <div id="scene-chromatic-edge-split-root" data-composition-id="scene-chromatic-edge-split" data-width="1920" data-height="1080">
+    <svg class="scene-chromatic-edge-split-art" data-layout-allow-overflow viewBox="0 0 1920 1080" aria-hidden="true">
+    <g id="art-figures"><rect x="1080" y="150" width="330" height="330" fill="#111111" /><circle cx="1620" cy="315" r="165" fill="none" stroke="#111111" stroke-width="56" /><path d="M1080 930 1245 600 1410 930z" fill="#111111" /><path d="M1455 655h330v110h-330zM1455 820h330v110h-330z" fill="#111111" /></g>
+  </svg>
+    <h2 class="scene-chromatic-edge-split-name" data-layout-allow-overlap data-layout-allow-occlusion>Chromatic<br />Edge Split</h2>
+  </div>
+  <script src="../vendor/gsap.min.js"></script>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#art-figures > *", { x: 420 }, { x: 0, duration: 1.2, stagger: 0.03, ease: "power2.out" }, 0);
+      tl.fromTo(".scene-chromatic-edge-split-name", { x: 260 }, { x: 0, duration: 0.9, ease: "power3.out" }, 0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["scene-chromatic-edge-split"] = tl;
+    })();
+  </script>
+</template>

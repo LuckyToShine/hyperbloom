@@ -1,0 +1,42 @@
+{
+  "name": "radial-ink-bloom",
+  "type": "hyperframes:block",
+  "title": "Radial Ink Bloom",
+  "description": "Ink blooms from a point and reveals the next shot inside it.",
+  "tags": [
+    "transition",
+    "liquid-ink-blooms"
+  ],
+  "dimensions": {
+    "width": 1920,
+    "height": 1080
+  },
+  "duration": 0.3,
+  "files": [
+    {
+      "path": "../../compositions/radial-ink-bloom.html",
+      "target": "compositions/radial-ink-bloom.html",
+      "type": "hyperframes:composition"
+    },
+    {
+      "path": "../../vendor/gsap.min.js",
+      "target": "vendor/gsap.min.js",
+      "type": "hyperframes:asset"
+    },
+    {
+      "path": "../../lib/manifest.js",
+      "target": "lib/manifest.js",
+      "type": "hyperframes:asset"
+    },
+    {
+      "path": "../../lib/core.js",
+      "target": "lib/core.js",
+      "type": "hyperframes:asset"
+    },
+    {
+      "path": "../../lib/presets/radial-ink-bloom.js",
+      "target": "lib/presets/radial-ink-bloom.js",
+      "type": "hyperframes:asset"
+    }
+  ]
+}

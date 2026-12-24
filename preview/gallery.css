@@ -1,0 +1,190 @@
+/* The surround is a neutral mid grey, as in a colour viewing booth, so it does not tint the picture.
+   Red is reserved for the playhead and errors. */
+:root {
+  --booth: #b7b8b5;
+  --paper: #dddedb;
+  --ink: #171715;
+  --ink-soft: #3a3b38;
+  --line: #55564f;
+  --hair: #a5a6a2;
+  --light: #f4f4f1;
+  --red: #a31a06;
+  --amber: #f0c419;
+  accent-color: var(--ink);
+  color-scheme: light;
+  font: 1rem/1.45 Seravek, "Gill Sans Nova", Ubuntu, Calibri, "Noto Sans", "DejaVu Sans", sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+::selection { background: var(--ink); color: var(--light); }
+
+body { margin: 0; background: var(--booth); color: var(--ink); }
+h1, h2, p, ul { margin: 0; padding: 0; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 2rem;
+  padding: 0.75rem 1rem;
+}
+h1 { font-size: 1.125rem; font-weight: 600; }
+.keys { display: none; gap: 1.25rem; font-size: 0.875rem; color: var(--ink-soft); }
+kbd { font: inherit; font-weight: 600; color: var(--ink); }
+
+/* ---------- small screens: the picture sticks to the top while everything else scrolls under it */
+/* main stays a block here: inside a grid the picture could only stick within its own row. */
+.live { display: contents; }
+.viewport {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #000;
+}
+@media (min-height: 600px) {
+  .viewport { position: sticky; top: 0; z-index: 1; }
+  html { scroll-padding-top: calc(56.25vw + 1rem); } /* keep focused controls clear of it */
+}
+.frame { position: absolute; inset: 0 auto auto 0; width: 1280px; height: 720px; overflow: hidden; transform-origin: 0 0; }
+.scene, .overlay { position: absolute; inset: 0; }
+.scene svg { display: block; width: 100%; height: 100%; }
+.scene text { font-size: 190px; font-weight: 700; }
+.overlay { pointer-events: none; }
+
+.problem { padding: 0.75rem 1rem; background: var(--paper); color: var(--red); font-weight: 600; }
+
+/* ---------- exposure strip: one cell per frame, bar height is the eased progress on that frame */
+.exposure { position: relative; margin: 0.75rem 1rem 0; }
+.cells { display: flex; height: 3.5rem; background: var(--paper); border: 1px solid var(--line); }
+.cells i { position: relative; flex: 1; border-left: 1px solid var(--hair); }
+.cells i:first-child { border-left: 0; }
+.cells i::after { content: ""; position: absolute; inset: auto 0 0; height: var(--q); min-height: 2px; background: #6f7069; }
+.cells i.now { background: #f1cfc8; }
+.cells i.now::after { background: var(--red); }
+.exposure input { position: absolute; inset: 0 0 auto; width: 100%; height: 3.5rem; margin: 0; opacity: 0; cursor: ew-resize; }
+.exposure input::-webkit-slider-thumb { width: var(--cell, 16px); height: 3.5rem; }
+.exposure input::-moz-range-thumb { width: var(--cell, 16px); height: 3.5rem; border: 0; }
+.exposure:has(input:focus-visible) .cells { outline: 3px solid var(--ink); outline-offset: 2px; }
+.ticks { display: flex; margin-top: 0.25rem; font-size: 0.8125rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.ticks span { flex: 1 1 0; width: 0; display: flex; justify-content: center; }
+
+/* ---------- transport */
+.transport { display: flex; flex-wrap: wrap; align-items: center; gap: 0.625rem 1.25rem; padding: 0.625rem 1rem 0; }
+.buttons { display: flex; gap: 0.25rem; }
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0.25rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+  transition: background-color 150ms;
+}
+button:hover { background: var(--light); }
+button:active { background: var(--hair); }
+button:disabled { opacity: 0.55; cursor: not-allowed; }
+button[aria-pressed="true"], button[aria-current="true"], .primary { background: var(--ink); color: var(--light); }
+button[aria-pressed="true"]:hover, button[aria-current="true"]:hover, .primary:hover { background: var(--ink-soft); }
+button svg, .warning svg { width: 1.125rem; height: 1.125rem; fill: currentColor; flex: none; }
+#play { min-width: 6rem; }
+.readout { font-variant-numeric: tabular-nums; }
+.readout span { margin-left: 0.5rem; }
+
+/* ---------- description of the selected preset */
+.about { display: grid; gap: 0.5rem; padding: 1.25rem 1rem 1.25rem; }
+h2 { font-size: 1.5rem; line-height: 1.2; font-weight: 600; text-wrap: balance; }
+.about p { max-width: 68ch; }
+.badges { display: flex; flex-wrap: wrap; gap: 0.375rem 1.25rem; font-size: 0.875rem; }
+.badges div { display: flex; align-items: center; gap: 0.5rem; }
+.badges ul { display: flex; gap: 0.25rem; list-style: none; }
+.badges li { padding: 0.125rem 0.5rem; border: 1px solid var(--line); border-radius: 3px; }
+.hidden-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.warning { display: flex; gap: 0.625rem; align-items: flex-start; margin-top: 0.5rem; padding: 0.625rem 0.75rem; background: var(--amber); }
+.warning svg { margin-top: 0.1875rem; }
+
+/* ---------- preset index */
+.presets { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1rem 1.5rem; padding: 1.25rem 1rem; background: var(--paper); }
+.presets h2 { margin: 0 0 0.25rem; font-size: 0.9375rem; font-weight: 600; color: var(--ink-soft); }
+.presets ul { list-style: none; }
+.presets button { width: 100%; justify-content: space-between; border-color: transparent; background: none; padding-inline: 0.625rem; text-align: left; }
+.presets button:hover { background: var(--light); }
+.presets button[aria-current="true"] { background: var(--ink); }
+.presets button span { font-size: 0.875rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* ---------- controls */
+.controls { padding: 0.25rem 1rem 2rem; background: var(--paper); }
+fieldset { min-width: 0; margin: 0; padding: 1.25rem 0 0; border: 0; border-top: 1px solid var(--hair); }
+fieldset + fieldset { margin-top: 1.25rem; }
+legend { float: left; width: 100%; margin-bottom: 0.625rem; padding: 0; font-size: 1.0625rem; font-weight: 600; }
+legend + * { clear: both; }
+.palettes { display: grid; grid-template-columns: 1fr 1fr; gap: 0.25rem; }
+.palettes button { justify-content: flex-start; padding-inline: 0.5rem; font-size: 0.9375rem; line-height: 1.2; text-align: left; }
+.palettes i { flex: none; width: 1.5rem; height: 1.5rem; border: 1px solid var(--hair); background: linear-gradient(90deg, var(--p) 50%, var(--s) 50%); }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-top: 0.75rem; }
+.pair label { display: grid; gap: 0.25rem; }
+input[type="color"] { width: 100%; height: 2.75rem; padding: 0.1875rem; border: 1px solid var(--line); border-radius: 3px; background: var(--light); cursor: pointer; }
+input[type="number"], input[type="text"], textarea {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.625rem;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: var(--light);
+  color: var(--ink);
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+}
+.check { display: flex; align-items: center; gap: 0.625rem; min-height: 2.75rem; margin-top: 0.5rem; cursor: pointer; }
+.check input { width: 1.25rem; height: 1.25rem; margin: 0; }
+.seed { display: grid; grid-template-columns: 1fr auto auto; gap: 0.25rem; }
+.seed label { grid-column: 1 / -1; }
+.param { display: grid; grid-template-columns: 1fr auto; gap: 0 1rem; margin-bottom: 0.5rem; }
+.param output { font-variant-numeric: tabular-nums; }
+.param input { grid-column: 1 / -1; width: 100%; }
+.param input[type="range"] { height: 1.75rem; margin: 0; cursor: pointer; }
+textarea { display: block; margin: 0.25rem 0 0.5rem; resize: vertical; font: 0.8125rem/1.5 ui-monospace, "DejaVu Sans Mono", Menlo, Consolas, monospace; white-space: pre; overflow: auto; }
+.primary { width: 100%; }
+.status { min-height: 1.45em; margin-top: 0.375rem; }
+
+/* ---------- colour LUTs */
+.luts { padding: 1.5rem 1rem 2rem; border-top: 1px solid var(--line); }
+.luts p { max-width: 68ch; margin-top: 0.375rem; }
+.luts code { font: 0.9375em ui-monospace, "DejaVu Sans Mono", Menlo, Consolas, monospace; }
+.luts ul { margin-top: 1rem; list-style: none; }
+.luts li { display: grid; gap: 0 1.5rem; padding: 0.75rem 0; border-top: 1px solid var(--line); }
+.luts li b { font-weight: 600; }
+.luts a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--ink); text-underline-offset: 0.2em; overflow-wrap: anywhere; }
+.luts a:hover { text-decoration-thickness: 2px; }
+
+/* ---------- wide screens: picture on the left, one rail for the index and the controls */
+@media (min-width: 900px) {
+  html { scroll-padding-top: 0; }
+  .keys { display: flex; }
+  .top { padding-inline: 1.5rem; }
+  main { display: grid; grid-template-columns: minmax(0, 1fr) 20rem; grid-template-rows: auto 1fr; align-items: start; }
+  .live { display: block; grid-row: 1 / 3; position: sticky; top: 0; padding: 0 1.5rem 1rem; }
+  /* Keep the strip and the transport on screen: the picture gives way first on short windows. */
+  .viewport { position: relative; width: min(100%, max(28rem, (100dvh - 18rem) * 16 / 9)); margin-inline: auto; }
+  .exposure { margin-inline: 0; }
+  .transport, .about { padding-inline: 0; }
+  .presets { grid-template-columns: 1fr; gap: 0.75rem; padding: 1rem; }
+  .presets button { min-height: 2.125rem; }
+  .controls { align-self: stretch; }
+  .luts { padding-inline: 1.5rem; }
+  .luts li { grid-template-columns: 9rem minmax(0, 1.8fr) minmax(0, 1fr) minmax(0, 1.2fr); align-items: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button { transition: none; }
+}

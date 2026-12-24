@@ -1,0 +1,47 @@
+<template>
+  <style>
+    #scene-corner-swirl-wipe-root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #4b2bd6;
+    }
+    .scene-corner-swirl-wipe-art {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+    .scene-corner-swirl-wipe-name {
+      visibility: hidden;
+      position: absolute;
+      left: 192px;
+      bottom: 150px;
+      margin: 0;
+      color: #ffffff;
+      font: 400 124px/1.04 "Archivo Black", sans-serif;
+      letter-spacing: -0.02em;
+    }
+  </style>
+  <div id="scene-corner-swirl-wipe-root" data-composition-id="scene-corner-swirl-wipe" data-width="1920" data-height="1080">
+    <svg class="scene-corner-swirl-wipe-art" data-layout-allow-overflow viewBox="0 0 1920 1080" aria-hidden="true">
+    <g id="art-fan"><circle cx="1560" cy="540" r="760" fill="#f7b2d9" /><circle cx="1560" cy="540" r="610" fill="#ff6b6b" /><circle cx="1560" cy="540" r="460" fill="#ffd166" /><circle cx="1560" cy="540" r="310" fill="#1b1035" /><circle cx="1560" cy="540" r="160" fill="#f7f3ff" /><rect x="1540" y="-300" width="40" height="1680" fill="#1b1035" /></g>
+  </svg>
+    <h2 class="scene-corner-swirl-wipe-name" data-layout-allow-overlap data-layout-allow-occlusion>Corner<br />Swirl Wipe</h2>
+  </div>
+  <script src="../vendor/gsap.min.js"></script>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#art-fan", { x: 260, rotation: 70, svgOrigin: "1560 540" }, { x: 0, rotation: 0, duration: 1.7, ease: "power2.out" }, 0);
+      // The title stays hidden during the seam: ink or flash crossing it would leave it unreadable.
+      tl.set(".scene-corner-swirl-wipe-name", { visibility: "visible" }, 0.35);
+      tl.fromTo(".scene-corner-swirl-wipe-name", { x: 260, clipPath: "inset(-10% 100% -10% -5%)" }, { x: 0, clipPath: "inset(-10% -5% -10% -5%)", duration: 0.5, ease: "power3.out" }, 0.35);
+      // It is gone, still accelerating, on the frame the next seam starts.
+      tl.to(".scene-corner-swirl-wipe-name", { x: -260, clipPath: "inset(-10% 100% -10% -5%)", duration: 0.25, ease: "power2.in" }, 1.2);
+      tl.set(".scene-corner-swirl-wipe-name", { visibility: "hidden" }, 1.45);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["scene-corner-swirl-wipe"] = tl;
+    })();
+  </script>
+</template>

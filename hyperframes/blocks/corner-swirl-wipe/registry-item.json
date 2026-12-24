@@ -1,0 +1,42 @@
+{
+  "name": "corner-swirl-wipe",
+  "type": "hyperframes:block",
+  "title": "Corner Swirl Wipe",
+  "description": "Ink spirals out of a corner and curls across the frame.",
+  "tags": [
+    "transition",
+    "liquid-ink-blooms"
+  ],
+  "dimensions": {
+    "width": 1920,
+    "height": 1080
+  },
+  "duration": 0.35,
+  "files": [
+    {
+      "path": "../../compositions/corner-swirl-wipe.html",
+      "target": "compositions/corner-swirl-wipe.html",
+      "type": "hyperframes:composition"
+    },
+    {
+      "path": "../../vendor/gsap.min.js",
+      "target": "vendor/gsap.min.js",
+      "type": "hyperframes:asset"
+    },
+    {
+      "path": "../../lib/manifest.js",
+      "target": "lib/manifest.js",
+      "type": "hyperframes:asset"
+    },
+    {
+      "path": "../../lib/core.js",
+      "target": "lib/core.js",
+      "type": "hyperframes:asset"
+    },
+    {
+      "path": "../../lib/presets/corner-swirl-wipe.js",
+      "target": "lib/presets/corner-swirl-wipe.js",
+      "type": "hyperframes:asset"
+    }
+  ]
+}

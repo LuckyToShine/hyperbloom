@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Hyperbloom presets</title>
+    <script src="vendor/gsap.min.js"></script>
+    <style>
+      html,
+      body {
+        margin: 0;
+        background: #000;
+      }
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #000;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="12.2" data-fps="60" data-width="1920" data-height="1080">
+      <!-- Scenes. Neighbours overlap for the length of their seam, the later one on top. -->
+      <div id="scene-open" data-composition-id="scene-open" data-composition-src="scenes/open.html" data-start="0" data-duration="2.1" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index: 1"></div>
+      <div id="scene-radial-ink-bloom" data-composition-id="scene-radial-ink-bloom" data-composition-src="scenes/radial-ink-bloom.html" data-start="1.8" data-duration="1.75" data-track-index="2" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index: 2"></div>
+      <div id="scene-corner-swirl-wipe" data-composition-id="scene-corner-swirl-wipe" data-composition-src="scenes/corner-swirl-wipe.html" data-start="3.2" data-duration="1.7" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index: 3"></div>
+      <div id="scene-curved-brush-slash" data-composition-id="scene-curved-brush-slash" data-composition-src="scenes/curved-brush-slash.html" data-start="4.65" data-duration="1.6167" data-track-index="2" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index: 4"></div>
+      <div id="scene-crt-scanline-glitch" data-composition-id="scene-crt-scanline-glitch" data-composition-src="scenes/crt-scanline-glitch.html" data-start="6" data-duration="1.55" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index: 5"></div>
+      <div id="scene-chromatic-edge-split" data-composition-id="scene-chromatic-edge-split" data-composition-src="scenes/chromatic-edge-split.html" data-start="7.35" data-duration="1.4667" data-track-index="2" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index: 6"></div>
+      <div id="scene-strobe-shutter-cut" data-composition-id="scene-strobe-shutter-cut" data-composition-src="scenes/strobe-shutter-cut.html" data-start="8.65" data-duration="1.5167" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index: 7"></div>
+      <div id="scene-whip-ink-slash" data-composition-id="scene-whip-ink-slash" data-composition-src="scenes/whip-ink-slash.html" data-start="9.9" data-duration="2.3" data-track-index="2" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index: 8"></div>
+
+      <!-- The text effect, over the opening scene -->
+      <div id="fx-title" data-composition-id="fx-title" data-composition-src="compositions/halftone-block-reveal.html" data-start="0.2" data-duration="1.9" data-track-index="3" data-track-kind="graphics" data-width="1920" data-height="1080" data-font-family="Archivo Black" style="z-index: 1"></div>
+
+      <!-- One transition block per seam, above both scenes -->
+      <div id="fx-radial-ink-bloom" data-composition-id="fx-radial-ink-bloom" data-composition-src="compositions/radial-ink-bloom.html" data-start="1.8" data-duration="0.3" data-track-index="3" data-track-kind="graphics" data-width="1920" data-height="1080" data-from="#scene-open" data-to="#scene-radial-ink-bloom" data-origin-x="0.62" data-origin-y="0.46" style="z-index: 20"></div>
+      <div id="fx-corner-swirl-wipe" data-composition-id="fx-corner-swirl-wipe" data-composition-src="compositions/corner-swirl-wipe.html" data-start="3.2" data-duration="0.35" data-track-index="3" data-track-kind="graphics" data-width="1920" data-height="1080" data-from="#scene-radial-ink-bloom" data-to="#scene-corner-swirl-wipe" data-direction="135" style="z-index: 20"></div>
+      <div id="fx-curved-brush-slash" data-composition-id="fx-curved-brush-slash" data-composition-src="compositions/curved-brush-slash.html" data-start="4.65" data-duration="0.25" data-track-index="3" data-track-kind="graphics" data-width="1920" data-height="1080" data-from="#scene-corner-swirl-wipe" data-to="#scene-curved-brush-slash" data-direction="200" style="z-index: 20"></div>
+      <div id="fx-crt-scanline-glitch" data-composition-id="fx-crt-scanline-glitch" data-composition-src="compositions/crt-scanline-glitch.html" data-start="6" data-duration="0.2667" data-track-index="3" data-track-kind="graphics" data-width="1920" data-height="1080" data-from="#scene-curved-brush-slash" data-to="#scene-crt-scanline-glitch" data-direction="180" style="z-index: 20"></div>
+      <div id="fx-chromatic-edge-split" data-composition-id="fx-chromatic-edge-split" data-composition-src="compositions/chromatic-edge-split.html" data-start="7.35" data-duration="0.2" data-track-index="3" data-track-kind="graphics" data-width="1920" data-height="1080" data-from="#scene-crt-scanline-glitch" data-to="#scene-chromatic-edge-split" data-direction="180" style="z-index: 20"></div>
+      <div id="fx-strobe-shutter-cut" data-composition-id="fx-strobe-shutter-cut" data-composition-src="compositions/strobe-shutter-cut.html" data-start="8.65" data-duration="0.1667" data-track-index="3" data-track-kind="graphics" data-width="1920" data-height="1080" data-from="#scene-chromatic-edge-split" data-to="#scene-strobe-shutter-cut" style="z-index: 20"></div>
+      <div id="fx-whip-ink-slash" data-composition-id="fx-whip-ink-slash" data-composition-src="compositions/whip-ink-slash.html" data-start="9.9" data-duration="0.2667" data-track-index="3" data-track-kind="graphics" data-width="1920" data-height="1080" data-from="#scene-strobe-shutter-cut" data-to="#scene-whip-ink-slash" style="z-index: 20"></div>
+    </div>
+    <script>
+      // Each scene and each seam runs its own timeline; the root only sets the length.
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

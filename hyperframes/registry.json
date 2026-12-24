@@ -1,0 +1,38 @@
+{
+  "name": "hyperbloom",
+  "homepage": "../README.md",
+  "items": [
+    {
+      "name": "radial-ink-bloom",
+      "type": "hyperframes:block"
+    },
+    {
+      "name": "corner-swirl-wipe",
+      "type": "hyperframes:block"
+    },
+    {
+      "name": "curved-brush-slash",
+      "type": "hyperframes:block"
+    },
+    {
+      "name": "halftone-block-reveal",
+      "type": "hyperframes:block"
+    },
+    {
+      "name": "crt-scanline-glitch",
+      "type": "hyperframes:block"
+    },
+    {
+      "name": "chromatic-edge-split",
+      "type": "hyperframes:block"
+    },
+    {
+      "name": "strobe-shutter-cut",
+      "type": "hyperframes:block"
+    },
+    {
+      "name": "whip-ink-slash",
+      "type": "hyperframes:block"
+    }
+  ]
+}

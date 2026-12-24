@@ -1,0 +1,42 @@
+{
+  "name": "chromatic-edge-split",
+  "type": "hyperframes:block",
+  "title": "Chromatic Edge Split",
+  "description": "Colour channels tear apart along one axis and lock back together on the next shot.",
+  "tags": [
+    "transition",
+    "seam-overlays"
+  ],
+  "dimensions": {
+    "width": 1920,
+    "height": 1080
+  },
+  "duration": 0.2,
+  "files": [
+    {
+      "path": "../../compositions/chromatic-edge-split.html",
+      "target": "compositions/chromatic-edge-split.html",
+      "type": "hyperframes:composition"
+    },
+    {
+      "path": "../../vendor/gsap.min.js",
+      "target": "vendor/gsap.min.js",
+      "type": "hyperframes:asset"
+    },
+    {
+      "path": "../../lib/manifest.js",
+      "target": "lib/manifest.js",
+      "type": "hyperframes:asset"
+    },
+    {
+      "path": "../../lib/core.js",
+      "target": "lib/core.js",
+      "type": "hyperframes:asset"
+    },
+    {
+      "path": "../../lib/presets/chromatic-edge-split.js",
+      "target": "lib/presets/chromatic-edge-split.js",
+      "type": "hyperframes:asset"
+    }
+  ]
+}

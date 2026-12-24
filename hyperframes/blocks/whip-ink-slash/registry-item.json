@@ -1,0 +1,42 @@
+{
+  "name": "whip-ink-slash",
+  "type": "hyperframes:block",
+  "title": "Whip Ink Slash",
+  "description": "Both shots whip the same way at matched speed while an ink slash carries the cut.",
+  "tags": [
+    "transition",
+    "directional-wipes"
+  ],
+  "dimensions": {
+    "width": 1920,
+    "height": 1080
+  },
+  "duration": 0.2667,
+  "files": [
+    {
+      "path": "../../compositions/whip-ink-slash.html",
+      "target": "compositions/whip-ink-slash.html",
+      "type": "hyperframes:composition"
+    },
+    {
+      "path": "../../vendor/gsap.min.js",
+      "target": "vendor/gsap.min.js",
+      "type": "hyperframes:asset"
+    },
+    {
+      "path": "../../lib/manifest.js",
+      "target": "lib/manifest.js",
+      "type": "hyperframes:asset"
+    },
+    {
+      "path": "../../lib/core.js",
+      "target": "lib/core.js",
+      "type": "hyperframes:asset"
+    },
+    {
+      "path": "../../lib/presets/whip-ink-slash.js",
+      "target": "lib/presets/whip-ink-slash.js",
+      "type": "hyperframes:asset"
+    }
+  ]
+}

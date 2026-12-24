@@ -1,0 +1,42 @@
+{
+  "name": "curved-brush-slash",
+  "type": "hyperframes:block",
+  "title": "Curved Brush Slash",
+  "description": "A curved dry-brush stroke slashes across and leaves the next shot behind it.",
+  "tags": [
+    "transition",
+    "liquid-ink-blooms"
+  ],
+  "dimensions": {
+    "width": 1920,
+    "height": 1080
+  },
+  "duration": 0.25,
+  "files": [
+    {
+      "path": "../../compositions/curved-brush-slash.html",
+      "target": "compositions/curved-brush-slash.html",
+      "type": "hyperframes:composition"
+    },
+    {
+      "path": "../../vendor/gsap.min.js",
+      "target": "vendor/gsap.min.js",
+      "type": "hyperframes:asset"
+    },
+    {
+      "path": "../../lib/manifest.js",
+      "target": "lib/manifest.js",
+      "type": "hyperframes:asset"
+    },
+    {
+      "path": "../../lib/core.js",
+      "target": "lib/core.js",
+      "type": "hyperframes:asset"
+    },
+    {
+      "path": "../../lib/presets/curved-brush-slash.js",
+      "target": "lib/presets/curved-brush-slash.js",
+      "type": "hyperframes:asset"
+    }
+  ]
+}
