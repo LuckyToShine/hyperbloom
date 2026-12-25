@@ -158,4 +158,4 @@ This repository started with one WebGL ink simulation, and it is still here. Hyp
 
 ## Licence
 
-The presets, macros, scripts and compositions are original work. The only third-party code is GSAP and its CustomEase plugin, in `hyperframes/vendor/` and `scripts/vendor/`, under GSAP's own standard licence. This repository has no licence file yet, so no permission to reuse the pack has been stated.
+The presets, macros, scripts and compositions are original work. The only third-party code is GSAP and its CustomEase plugin, in `hyperframes/vendor/` and `scripts/vendor/`, under GSAP's own standard licence. Everything except that third-party code is released under the [MIT License](LICENSE).
